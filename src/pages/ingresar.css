@@ -1,0 +1,129 @@
+/* ====== Variables y reset (mismas que en landing.css) ====== */
+:root{
+  --frame-bg: #3b3437;
+  --left-bg:  #0e2f53;
+  --right-bg: #cfcfd1;
+  --ink:      #2a2f36;
+  --pill:     #545a61;
+  --pill-txt: #ffffff;
+  --radius:   10px;
+
+  --card-min: 320px;
+  --card-max: 1000px;
+}
+
+*{ box-sizing: border-box; }
+html, body, #root{ height: 100%; }
+body{
+  margin: 0;
+  display: block;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--frame-bg);
+  color: var(--ink);
+}
+
+/* ====== Lienzo centrado ====== */
+.ingresar-screen{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ====== Card principal ======
+   - Izquierda: contenido
+   - Derecha: imagen de circuitos
+   - Proporción y responsive igual que la landing */
+.ingresar-card{
+  width: clamp(var(--card-min), 92vw, var(--card-max));
+  aspect-ratio: 740 / 520;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 59% 41%;  /* izquierda un poco más ancha */
+  background: var(--right-bg);
+  box-shadow: 0 0 0 8px #2d272a;
+  container-type: inline-size;
+}
+
+/* ====== Panel izquierdo (gris) ====== */
+.left-panel{
+  background: var(--right-bg);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(18px, 3cqw, 32px);
+}
+
+/* techid.png */
+.brand{
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+.techid-img{
+  display: block;
+  width: clamp(260px, 46cqw, 560px);
+  max-width: 100%;
+  height: auto;
+}
+
+/* Botones (en columna) */
+.actions {
+  display: flex; /* usamos flex en vez de grid */
+  flex-direction: column; /* los botones uno debajo del otro */
+  align-items: center; /* centra horizontalmente */
+  justify-content: center; /* centra verticalmente si hay espacio */
+  gap: clamp(16px, 3cqw, 22px);
+  padding-top: clamp(12px, 2cqw, 24px);
+  width: 100%;
+  text-align: center;
+}
+
+
+.pill{
+  appearance: none;
+  border: 0;
+  background: var(--pill);
+  color: var(--pill-txt);
+  font-size: clamp(16px, 2cqw, 20px);
+  padding: clamp(10px, 1.6cqw, 12px) clamp(18px, 2.6cqw, 26px);
+  border-radius: 24px;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0,0,0,.16), inset 0 -2px 0 rgba(0,0,0,.2);
+}
+.pill:active{ transform: translateY(1px); }
+
+/* ====== Panel derecho: imagen de circuitos ====== */
+.right-panel{
+  background-color: var(--left-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ====== Responsive móvil (<680px): apila paneles ====== */
+@media (max-width: 680px){
+  .ingresar-card{
+    width: min(94vw, 560px);
+    aspect-ratio: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .left-panel{
+    padding: clamp(16px, 4vw, 24px);
+  }
+
+  .brand{ justify-content: center; }
+  .actions{
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .right-panel{
+    min-height: clamp(240px, 58vw, 380px);
+    background-position: center top;
+  }
+}

@@ -1,0 +1,165 @@
+:root{
+  --frame-bg: #3b3437;
+  --surface: #b3b3b3;
+  --pill-bg: #4f4f54;
+  --accent: #ffffff;
+  --ink: #1f1f22;
+}
+
+*{ box-sizing: border-box; }
+html, body, #root{ height: 100%; }
+body{
+  margin: 0;
+  background: var(--frame-bg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.edit-screen{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 6vw, 48px);
+}
+
+.edit-surface{
+  position: relative;
+  width: clamp(320px, 92vw, 1000px);
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 0 0 10px #2d272a;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(24px, 5vw, 36px) clamp(28px, 8vw, 48px);
+}
+
+.edit-header{
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(18px, 3.4vw, 32px);
+  padding-bottom: clamp(14px, 2.4vw, 18px);
+  border-bottom: 2px solid rgba(255,255,255,0.6);
+}
+
+.edit-back{
+  width: clamp(44px, 6vw, 54px);
+  height: clamp(44px, 6vw, 54px);
+  border-radius: 999px;
+  border: none;
+  background: rgba(80, 80, 84, 0.9);
+  display: grid;
+  place-items: center;
+  color: #f8f8f8;
+  cursor: pointer;
+  transition: transform .15s ease, filter .2s ease;
+}
+.edit-back:hover{ filter: brightness(1.06); transform: translateY(-1px); }
+.edit-back:active{ transform: translateY(1px); }
+.edit-back:focus-visible{
+  outline: 3px solid rgba(255,255,255,0.7);
+  outline-offset: 3px;
+}
+
+.edit-back-icon{
+  width: clamp(16px, 2.6vw, 20px);
+  height: clamp(16px, 2.6vw, 20px);
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.edit-title{
+  margin: 0;
+  font-size: clamp(32px, 6vw, 48px);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.edit-content{
+  display: grid;
+  justify-items: center;
+  gap: clamp(32px, 5vw, 44px);
+  padding-top: clamp(36px, 6vw, 48px);
+}
+
+.edit-form{
+  width: clamp(280px, 70vw, 520px);
+  display: grid;
+  gap: clamp(24px, 4vw, 32px);
+}
+
+.edit-field{
+  display: grid;
+  gap: clamp(10px, 2vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: clamp(16px, 2.2vw, 20px);
+}
+
+.edit-field input{
+  border: none;
+  border-radius: 12px;
+  background: var(--pill-bg);
+  color: #f5f5f5;
+  padding: clamp(10px, 2vw, 14px) clamp(18px, 3vw, 26px);
+  font-size: clamp(16px, 2.2vw, 18px);
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.18);
+}
+
+.edit-actions{
+  display: flex;
+  justify-content: center;
+  gap: clamp(32px, 8vw, 60px);
+}
+
+.edit-button{
+  border: none;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: #f5f5f5;
+  padding: clamp(12px, 2.6vw, 16px) clamp(38px, 7vw, 56px);
+  font-size: clamp(16px, 2.4vw, 20px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .15s ease, filter .2s ease;
+}
+.edit-button:hover{
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.edit-button:active{
+  transform: translateY(1px);
+}
+.edit-button.primary{
+  background: rgba(80, 80, 84, 0.85);
+}
+
+.edit-logo{
+  justify-self: end;
+  width: clamp(150px, 24vw, 200px);
+  height: auto;
+}
+
+@media (max-width: 900px){
+  .edit-surface{
+    aspect-ratio: auto;
+    padding: clamp(24px, 9vw, 36px);
+  }
+
+  .edit-form{
+    width: min(100%, 420px);
+  }
+
+  .edit-actions{
+    flex-direction: column;
+    gap: clamp(18px, 6vw, 24px);
+  }
+
+  .edit-button{
+    width: min(100%, 260px);
+    align-self: center;
+  }
+}

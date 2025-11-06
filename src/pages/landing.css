@@ -1,0 +1,130 @@
+/* ====== Variables y reset ====== */
+:root{
+  --frame-bg: #3b3437;   /* marco oscuro exterior */
+  --left-bg:  #0e2f53;   /* color base por si no carga la imagen */
+  --right-bg: #cfcfd1;   /* panel derecho */
+  --ink:      #2a2f36;
+  --pill:     #545a61;
+  --pill-txt: #ffffff;
+  --radius:   10px;
+
+  --card-min: 320px;
+  --card-max: 1000px;
+}
+
+*{ box-sizing: border-box; }
+html, body, #root{ height: 100%; }
+body{
+  margin: 0;
+  display: block;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--frame-bg);
+  color: var(--ink);
+}
+
+/* ====== Lienzo centrado ====== */
+.landing-screen{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ====== Card principal (responsive) ====== */
+.landing-card{
+  width: clamp(var(--card-min), 92vw, var(--card-max));
+  aspect-ratio: 670 / 520;     /* proporción como la referencia */
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 41% 59%;
+  background: var(--right-bg);
+  box-shadow: 0 0 0 8px #2d272a;
+  container-type: inline-size; /* habilita unidades cqw */
+}
+
+/* ====== Panel izquierdo: usa inline style para la imagen ====== */
+.left{
+  background-color: var(--left-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ====== Panel derecho ====== */
+.right{
+  position: relative;
+  background: var(--right-bg);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(18px, 3cqw, 32px);
+}
+
+/* techid.png */
+.brand{
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+.techid-img{
+  display: block;
+  width: clamp(240px, 44cqw, 520px);
+  max-width: 100%;
+  height: auto;
+}
+
+/* Botones */
+.actions{
+  align-self: end;
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 2.2cqw, 22px);
+  padding: 12px 0 clamp(10px, 2cqw, 24px);
+  flex-wrap: wrap;
+}
+.pill{
+  appearance: none;
+  border: 0;
+  background: var(--pill);
+  color: var(--pill-txt);
+  font-size: clamp(14px, 1.8cqw, 18px);
+  padding: clamp(8px, 1.2cqw, 10px) clamp(16px, 2.4cqw, 22px);
+  border-radius: 24px;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0,0,0,.16), inset 0 -2px 0 rgba(0,0,0,.2);
+}
+.pill:active{ transform: translateY(1px); }
+
+/* Logo inferior derecho */
+.uni-logo{
+  justify-self: end;
+  width: clamp(150px, 24cqw, 200px);
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+/* ====== Responsive móvil (<680px): apila paneles ====== */
+@media (max-width: 680px){
+  .landing-card{
+    width: min(94vw, 560px);
+    aspect-ratio: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .left{
+    min-height: clamp(240px, 58vw, 380px);
+    background-position: center top; /* suele verse mejor en móvil */
+  }
+
+  .brand{ justify-content: center; }
+  .actions{ justify-content: center; gap: 14px; }
+  .pill{ flex: 1 1 40%; min-width: 120px; }
+
+  .uni-logo{
+    justify-self: center;
+    margin-top: 8px;
+  }
+}
